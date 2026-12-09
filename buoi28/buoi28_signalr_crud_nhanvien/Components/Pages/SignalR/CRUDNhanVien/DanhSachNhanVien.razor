@@ -1,0 +1,53 @@
+@page "/nhan-vien"
+@inherits HubPage
+<PageTitle>Danh sách nhân viên</PageTitle>
+<section class="title"><h1>Danh sách nhân viên</h1><a class="primary" href="/them-nhan-vien">+ Thêm nhân viên</a></section>
+@if (Error is not null) { <p role="alert">@Error</p> }
+<div class="filters">
+    <label>Tìm theo tên<input type="search" @bind="keyword" @bind:event="oninput" /></label>
+    <label>Xếp loại<select @bind="rank"><option value="">Tất cả</option>
+        @foreach (var item in ranks) { <option>@item</option> }
+    </select></label>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Mã</th><th>Họ tên</th><th>Chức vụ</th><th>Hệ số</th><th>Lương cơ bản</th><th>Giờ làm</th><th>Tổng lương</th><th>Xếp loại</th><th>Thao tác</th></tr></thead>
+<tbody>
+@foreach (var nv in Filtered)
+{
+    <tr @key="nv.MaNhanVien"><td>@nv.MaNhanVien</td><td>@nv.TenNhanVien</td><td>@nv.ChucVu</td><td>@nv.HeSoChucVu</td>
+    <td>@NhanVienWSDTO.Tien(nv.LuongCoBan)</td><td>@nv.SoGioLamTrongThang</td><td>@NhanVienWSDTO.Tien(nv.LuongCoBan * nv.HeSoChucVu)</td><td>@nv.XepLoai()</td>
+    <td>@if (confirm == nv.MaNhanVien)
+    {
+        <button class="danger" disabled="@(!Ready || Busy)" @onclick="() => Delete(nv.MaNhanVien)">Chắc chắn xoá?</button>
+        <button @onclick="() => confirm = null">Huỷ</button>
+    }
+    else
+    {
+        <a href="@($"/sua-nhan-vien/{nv.MaNhanVien}")">Sửa</a>
+        <button disabled="@(!Ready || Busy)" @onclick="() => confirm = nv.MaNhanVien">Xoá</button>
+    }</td></tr>
+}
+@if (!Filtered.Any())
+{
+    <tr><td colspan="9">@(loaded ? "Không có nhân viên phù hợp." : Error is null ? "Đang tải danh sách…" : "Chưa tải được danh sách.")</td></tr>
+}
+</tbody></table></div>
+@code {
+    private NhanVienWSDTO[] rows = [];
+    private bool loaded;
+    private int? confirm;
+    private string keyword = "", rank = "";
+    private static readonly string[] ranks = ["Xuất sắc", "Giỏi", "Khá", "Trung bình"];
+    private IEnumerable<NhanVienWSDTO> Filtered => rows.Where(nv =>
+        (nv.TenNhanVien ?? "").Contains(keyword.Trim(), StringComparison.CurrentCultureIgnoreCase)
+        && (rank.Length == 0 || nv.XepLoai() == rank));
+
+    protected override void Subscribe() => Hub.On<NhanVienWSDTO[]>("ReceiveAllNhanVien", data =>
+        Render(() => { rows = data; loaded = true; }));
+    protected override Task Reload() => Hub.InvokeAsync("GetAllNhanVien");
+    private Task Delete(int ma) => Submit(async () =>
+    {
+        await Hub.InvokeAsync("DeleteNhanVien", ma);
+        confirm = null;
+    });
+}
