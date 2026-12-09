@@ -1,0 +1,15 @@
+@page "/them-nhan-vien"
+@inherits HubPage
+<PageTitle>Thêm nhân viên</PageTitle>
+<h1>Thêm nhân viên</h1>
+@if (Error is not null) { <p role="alert">@Error</p> }
+<NhanVienForm Nv="nv" Save="Save" Disabled="@(!Ready || Busy)" />
+@code {
+    private readonly NhanVienWSDTO nv = new();
+    protected override void Subscribe() { }
+    private Task Save() => Submit(async () =>
+    {
+        await Hub.InvokeAsync("InsertNhanVien", nv);
+        Nav.NavigateTo("/nhan-vien");
+    });
+}

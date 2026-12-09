@@ -1,0 +1,55 @@
+@page "/sua-nhan-vien/{Ma:int}"
+@inherits HubPage
+<PageTitle>Sửa nhân viên</PageTitle>
+<h1>Sửa nhân viên #@Ma</h1>
+@if (Error is not null) { <p role="alert">@Error</p> }
+@if (missing is not null)
+{
+    <p role="status">@missing</p><a href="/nhan-vien">Quay về danh sách</a>
+}
+else if (nv is not null)
+{
+    <NhanVienForm Nv="nv" Editing="true" Disabled="@(!Ready || Busy)" Draft="Draft" Save="Save" />
+}
+else if (Error is null) { <p>Đang tải nhân viên…</p> }
+@code {
+    [Parameter] public int Ma { get; set; }
+    private int? previous;
+    private NhanVienWSDTO? nv;
+    private string? missing;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (previous == Ma) return;
+        previous = Ma;
+        nv = null;
+        missing = null;
+        if (Ready) await Run(Reload);
+    }
+    protected override Task Reload() => Hub.InvokeAsync("GetNhanVienById", Ma);
+    protected override void Subscribe()
+    {
+        Hub.On<NhanVienWSDTO>("ReceiveNhanVien", data => Render(() =>
+        {
+            if (data.MaNhanVien == Ma) { nv = data; missing = null; }
+        }));
+        Hub.On<string, NhanVienWSDTO>("ReceiveEditingNhanVien", (sender, data) => Render(() =>
+        {
+            if (sender != Hub.ConnectionId && data.MaNhanVien == Ma && nv is not null) nv = data;
+        }));
+        Hub.On<int>("NhanVienNotFound", ma => Unavailable(ma, "Không tìm thấy nhân viên."));
+        Hub.On<int>("NhanVienDeleted", ma => Unavailable(ma, "Nhân viên đã bị xoá."));
+    }
+    private Task Unavailable(int ma, string message) => Render(() =>
+    {
+        if (ma == Ma) { nv = null; missing = message; }
+    });
+    private Task Draft() => nv is null || !Ready ? Task.CompletedTask :
+        Run(() => Hub.InvokeAsync("EditingNhanVien", nv));
+    private Task Save() => Submit(async () =>
+    {
+        if (nv is null) return;
+        await Hub.InvokeAsync("UpdateNhanVien", nv);
+        Nav.NavigateTo("/nhan-vien");
+    });
+}
