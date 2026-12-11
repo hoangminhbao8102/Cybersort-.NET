@@ -1,0 +1,33 @@
+<EditForm Model="@Nv" OnValidSubmit="() => Save.InvokeAsync()">
+    <DataAnnotationsValidator />
+    <fieldset disabled="@Disabled">
+        <label>Mã nhân viên<InputNumber @bind-Value="Nv.MaNhanVien" readonly="@Editing" /></label>
+        <ValidationMessage For="() => Nv.MaNhanVien" />
+        <label>Họ tên<input @bind="Nv.TenNhanVien" @bind:event="oninput" @bind:after="Changed" /></label>
+        <ValidationMessage For="() => Nv.TenNhanVien" />
+        <label>Chức vụ<select @bind="Nv.ChucVu" @bind:after="RoleChanged">
+            @if (NhanVienWSDTO.HeSo(Nv.ChucVu) == 0) { <option>@Nv.ChucVu</option> }
+            <option>Nhân viên</option><option>Trưởng phòng</option><option>Sếp</option>
+        </select></label>
+        <label>Hệ số chức vụ<input readonly value="@Nv.HeSoChucVu" /></label>
+        <label>Lương cơ bản (đ)<input type="number" step="any" @bind="Nv.LuongCoBan" @bind:event="oninput" @bind:after="Changed" /></label>
+        <ValidationMessage For="() => Nv.LuongCoBan" />
+        <label>Giờ làm trong tháng<input type="number" step="any" @bind="Nv.SoGioLamTrongThang" @bind:event="oninput" @bind:after="Changed" /></label>
+        <ValidationMessage For="() => Nv.SoGioLamTrongThang" />
+        <div class="actions"><button class="primary" type="submit">@(Editing ? "Cập nhật" : "Thêm nhân viên")</button>
+        <a href="/nhan-vien">Quay về danh sách</a></div>
+    </fieldset>
+</EditForm>
+@code {
+    [Parameter, EditorRequired] public NhanVienWSDTO Nv { get; set; } = default!;
+    [Parameter] public bool Editing { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public EventCallback Save { get; set; }
+    [Parameter] public EventCallback Draft { get; set; }
+    private Task Changed() => Draft.InvokeAsync();
+    private Task RoleChanged()
+    {
+        Nv.HeSoChucVu = NhanVienWSDTO.HeSo(Nv.ChucVu);
+        return Changed();
+    }
+}
