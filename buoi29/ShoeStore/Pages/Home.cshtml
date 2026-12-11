@@ -1,0 +1,25 @@
+@page "/home"
+@model ShoeStore.Pages.HomeModel
+@{
+    ViewData["Title"] = "Cửa hàng giày";
+}
+<div class="heading"><h1>Cửa hàng giày</h1>
+<form class="search" method="get"><input type="hidden" name="brand" value="@Model.Brand" /><input name="q" value="@Model.Q" aria-label="Tên giày" placeholder="Tìm tên giày…" /><button>Tìm kiếm</button></form></div>
+<div class="catalog">
+<nav class="brands" aria-label="Thương hiệu"><strong>Thương hiệu</strong><a class="@(string.IsNullOrEmpty(Model.Brand) ? "active" : "")" asp-page="/Home" asp-route-q="@Model.Q">Tất cả</a>
+@foreach (var brand in Model.Brands)
+{
+    <a class="@(string.Equals(brand, Model.Brand, StringComparison.OrdinalIgnoreCase) ? "active" : "")" asp-page="/Home" asp-route-brand="@brand" asp-route-q="@Model.Q">@brand</a>
+}
+</nav>
+<section class="cards" aria-label="Danh mục sản phẩm">
+@foreach (var item in Model.Items)
+{
+    <article><img src="@item.Image" alt="@item.Name" /><div class="copy"><small>@item.Brand</small><h2>@item.Name</h2><p>@item.Price.ToString("0.##") USD</p>
+    <details><summary>Chi tiết</summary><p>@(string.IsNullOrWhiteSpace(item.Description) ? "Chưa có mô tả." : item.Description)</p></details></div></article>
+}
+@if (Model.Items.Count == 0)
+{
+    <p>Không tìm thấy sản phẩm.</p>
+}
+</section></div>

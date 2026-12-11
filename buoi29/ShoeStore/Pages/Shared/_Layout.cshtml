@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>@ViewData["Title"] · Shoes Store</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header><a class="logo" asp-page="/Home">Shoes Store</a>
+<nav><a asp-page="/Home">Trang chủ</a><a asp-page="/Admin/Management">Quản lý sản phẩm</a></nav></header>
+@if (ViewData["Admin"] is true)
+{
+    <div class="shell">
+        <aside><strong>Quản trị cửa hàng</strong><a asp-page="/Admin/Management">Danh sách sản phẩm</a><a asp-page="/Admin/Product">Thêm sản phẩm</a></aside>
+        <main><small><a asp-page="/Admin/Management">Quản lý</a> / @ViewData["Title"]</small>@RenderBody()</main>
+    </div>
+}
+else
+{
+    <main class="store">@RenderBody()</main>
+}
+</body>
+</html>

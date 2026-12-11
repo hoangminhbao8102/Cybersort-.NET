@@ -1,0 +1,56 @@
+[
+  {
+    "Id": 1,
+    "Name": "Vans Black",
+    "Alias": "vans-black",
+    "Price": 200,
+    "Description": "Gi\u00E0y \u0111\u1EBF b\u1EB1ng m\u00E0u \u0111en, d\u1EC5 ph\u1ED1i \u0111\u1ED3 h\u1EB1ng ng\u00E0y.",
+    "Brand": "Vans",
+    "Image": "/images/shoe-1.png"
+  },
+  {
+    "Id": 2,
+    "Name": "Vans Old Skool",
+    "Alias": "vans-old-skool",
+    "Price": 200,
+    "Description": "D\u00E1ng gi\u00E0y tr\u01B0\u1EE3t v\u00E1n c\u1ED5 th\u1EA5p v\u1EDBi th\u00E2n gi\u00E0y t\u1ED1i m\u00E0u.",
+    "Brand": "Vans",
+    "Image": "/images/shoe-2.png"
+  },
+  {
+    "Id": 3,
+    "Name": "Converse Chuck Taylor",
+    "Alias": "converse-chuck-taylor",
+    "Price": 250,
+    "Description": "Gi\u00E0y v\u1EA3i c\u1ED5 cao m\u00E0u xanh v\u1EDBi m\u0169i cao su tr\u1EAFng.",
+    "Brand": "Converse",
+    "Image": "/images/shoe-3.png"
+  },
+  {
+    "Id": 4,
+    "Name": "Nike Adapt BB",
+    "Alias": "nike-adapt-bb",
+    "Price": 350,
+    "Description": "Gi\u00E0y b\u00F3ng r\u1ED5 v\u1EDBi \u0111\u01B0\u1EDDng n\u00E9t th\u1EC3 thao.",
+    "Brand": "Nike",
+    "Image": "/images/shoe-4.png"
+  },
+  {
+    "Id": 5,
+    "Name": "Nike Air Max 97",
+    "Alias": "nike-air-max-97",
+    "Price": 350,
+    "Description": "Gi\u00E0y th\u1EC3 thao m\u00E0u \u0111en v\u1EDBi ph\u1EA7n \u0111\u1EBF \u0111\u1EC7m d\u00E0y.",
+    "Brand": "Nike",
+    "Image": "/images/shoe-5.png"
+  },
+  {
+    "Id": 6,
+    "Name": "Nike Air Max 97 Blue",
+    "Alias": "nike-air-max-97-blue",
+    "Price": 350,
+    "Description": "Phi\u00EAn b\u1EA3n ph\u1ED1i xanh t\u00EDm v\u1EDBi ph\u1EA7n \u0111\u1EBF nhi\u1EC1u l\u1EDBp.",
+    "Brand": "Nike",
+    "Image": "/images/shoe-6.png"
+  }
+]

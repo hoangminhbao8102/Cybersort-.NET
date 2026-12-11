@@ -1,0 +1,26 @@
+@page "/admin/product"
+@model ShoeStore.Pages.Admin.EditorModel
+@{
+    ViewData["Admin"] = true;
+    ViewData["Title"] = Model.Input.Id == 0 ? "Thêm sản phẩm" : "Sửa sản phẩm";
+}
+<section class="panel">
+<h1>@ViewData["Title"]</h1>
+<form method="post" class="editor">
+    <div asp-validation-summary="All" class="errors"></div>
+    <input type="hidden" asp-for="Input.Id" />
+    <label asp-for="Input.Name">Tên sản phẩm</label><input asp-for="Input.Name" required maxlength="100" />
+    <label asp-for="Input.Alias">Alias (ví dụ vans-black)</label><input asp-for="Input.Alias" required />
+    <label asp-for="Input.Price">Giá (USD)</label><input asp-for="Input.Price" type="number" min="0.01" max="9999999" step="0.01" required />
+    <label asp-for="Input.Description">Mô tả</label><textarea asp-for="Input.Description" rows="3" maxlength="1000"></textarea>
+    <label asp-for="Input.Brand">Thương hiệu</label><input asp-for="Input.Brand" required list="brands" /><datalist id="brands"><option>Vans</option><option>Nike</option><option>Converse</option></datalist>
+    <label asp-for="Input.Image">Ảnh sản phẩm</label>
+    <select asp-for="Input.Image">
+    @foreach (var (number, name) in new[] { (1,"Vans Black"),(2,"Vans Old Skool"),(3,"Chuck Taylor"),(4,"Adapt BB"),(5,"Air Max 97"),(6,"Air Max 97 Blue") })
+    {
+        <option value="/images/shoe-@(number).png">@name</option>
+    }
+    </select>
+    <div class="actions"><button class="blue" type="submit">@(Model.Input.Id == 0 ? "Thêm sản phẩm" : "Lưu thay đổi")</button><a class="btn muted" asp-page="/Admin/Management">Hủy</a></div>
+</form>
+</section>
